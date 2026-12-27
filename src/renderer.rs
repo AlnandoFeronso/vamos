@@ -4,6 +4,7 @@ use crate::text_cursor::*;
 const STATUS_BAR_HEIGHT: u16 = 2;
 const LNUM_BAR_WIDTH: u16 = 4;
 
+use crossterm::execute;
 use crossterm::{
     event::{Event, poll, read},
     queue,
@@ -20,7 +21,8 @@ pub fn init(stdout: &mut Stdout) -> std::io::Result<()> {
     Ok(())
 }
 
-pub fn close() -> std::io::Result<()> {
+pub fn close(stdout: &mut Stdout) -> std::io::Result<()> {
+    execute!(stdout, terminal::Clear(terminal::ClearType::All))?;
     disable_raw_mode()?;
     Ok(())
 }

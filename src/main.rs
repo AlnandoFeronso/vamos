@@ -5,12 +5,12 @@ mod text_cursor;
 
 use input_manager::*;
 use renderer::*;
-use std::env;
 use std::io::{Stdout, Write, stdout};
+use std::*;
 use text_buffer::*;
 use text_cursor::*;
 
-fn init_app(stdout: &mut Stdout) -> std::io::Result<(TextBuffer)> {
+fn init_app(stdout: &mut Stdout) -> io::Result<(TextBuffer)> {
     let buffer = match env::args().nth(1) {
         None => TextBuffer::new(),
         Some(path) => TextBuffer::from_path(path.as_str())?,
@@ -19,16 +19,16 @@ fn init_app(stdout: &mut Stdout) -> std::io::Result<(TextBuffer)> {
     Ok(buffer)
 }
 
-fn main() -> std::io::Result<()> {
+fn main() -> io::Result<()> {
     let mut stdout = stdout();
     let mut buffer = init_app(&mut stdout)?;
     let mut cursor = TextCursor::new();
     loop {
         render(&buffer, &cursor, &mut stdout)?;
-        if handle_event(&mut buffer, &mut cursor).unwrap() {
+        if handle_input(&mut buffer, &mut cursor).unwrap() == VamosEvent::CLOSE_EDITOR {
             break;
         }
     }
-    renderer::close()?;
+    renderer::close(&mut stdout)?;
     Ok(())
 }

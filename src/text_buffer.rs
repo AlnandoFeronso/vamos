@@ -1,8 +1,11 @@
 use std::{
     fs::File,
+    io,
     io::{BufRead, BufReader},
     str::FromStr,
 };
+
+use crate::text_cursor::*;
 
 pub struct TextBuffer {
     pub data: Vec<String>,
@@ -25,7 +28,7 @@ impl TextBuffer {
         }
     }
 
-    pub fn from_path(path: &str) -> std::io::Result<Self> {
+    pub fn from_path(path: &str) -> io::Result<Self> {
         let file = match File::open(path) {
             Ok(f) => f,
             Err(_) => File::create(path)?,
@@ -47,4 +50,6 @@ impl TextBuffer {
             has_changed: false,
         })
     }
+
+    //TODO: be able to write to files
 }
